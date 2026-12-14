@@ -267,16 +267,16 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Menghubungkan perangkat Laptop Windows ke GitHub",
+    "action": "Membuka Status Tuton & Surat Semester 1",
     "device": "Laptop Windows",
-    "updatedAt": 1797281506771
+    "updatedAt": 1797281520958
   },
   "latestNavigation": {
     "currentPathIds": [
       "root"
     ],
-    "activeTab": "database",
+    "activeTab": "certificate",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797281506771
+  "updatedAt": 1797281520958
 }
