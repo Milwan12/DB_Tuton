@@ -8,8 +8,20 @@
     "id": "root",
     "name": "Database Utama",
     "type": "folder",
-    "children": [
-      {
+    "children": []
+  },
+  "trashItems": [
+    {
+      "trashId": "trash-1797281664916-n4yw",
+      "deletedAt": "2026-12-14T20:54:24.916Z",
+      "originalParentId": "root",
+      "originalPathIds": [
+        "root"
+      ],
+      "originalPathNames": [
+        "Database Utama"
+      ],
+      "node": {
         "id": "tuton-sem-1",
         "name": "Tuton_Semester-1",
         "type": "folder",
@@ -258,18 +270,17 @@
           }
         ]
       }
-    ]
-  },
-  "trashItems": [],
+    }
+  ],
   "activeCurriculum": {
     "label": "Tuton_Semester-1",
     "semesterNumber": 1,
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Membuka folder \"Database Utama\"",
+    "action": "Memindahkan \"Tuton_Semester-1\" ke Sampah",
     "device": "Laptop Windows",
-    "updatedAt": 1797281650657
+    "updatedAt": 1797281664917
   },
   "latestNavigation": {
     "currentPathIds": [
@@ -278,5 +289,5 @@
     "activeTab": "database",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797281650657
+  "updatedAt": 1797281664917
 }
