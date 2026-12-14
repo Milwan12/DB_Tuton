@@ -531,16 +531,17 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Mengubah nama folder \"Format_UT-S1\" menjadi \"Tuton_Semester-1\"",
+    "action": "Membuka direktori \"Tuton_Semester-1\"",
     "device": "Laptop Windows",
-    "updatedAt": 1797281798797
+    "updatedAt": 1797281802412
   },
   "latestNavigation": {
     "currentPathIds": [
-      "root"
+      "root",
+      "folder-1797281680083-eetgs"
     ],
     "activeTab": "database",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797281798797
+  "updatedAt": 1797281802412
 }
