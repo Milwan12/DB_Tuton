@@ -531,9 +531,9 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Membuka direktori \"Ilmu Negara_FSIH4103\"",
+    "action": "Membuka Status Tuton & Surat Semester 1",
     "device": "Laptop Windows",
-    "updatedAt": 1797281806372
+    "updatedAt": 1797281819291
   },
   "latestNavigation": {
     "currentPathIds": [
@@ -542,8 +542,8 @@
       "folder-1797281680083-w8hht",
       "folder-1797281724245-libv2"
     ],
-    "activeTab": "database",
+    "activeTab": "certificate",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797281806372
+  "updatedAt": 1797281819291
 }
