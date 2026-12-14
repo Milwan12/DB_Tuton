@@ -267,16 +267,17 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Membuka Penjelajah Database Tugas",
+    "action": "Membuka direktori \"Tuton_Semester-1\"",
     "device": "Laptop Windows",
-    "updatedAt": 1797281635107
+    "updatedAt": 1797281636993
   },
   "latestNavigation": {
     "currentPathIds": [
-      "root"
+      "root",
+      "tuton-sem-1"
     ],
     "activeTab": "database",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797281635107
+  "updatedAt": 1797281636993
 }
