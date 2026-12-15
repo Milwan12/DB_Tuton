@@ -531,16 +531,16 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Membuka folder \"Database Utama\"",
+    "action": "Membuka Status Tuton & Surat Semester 1",
     "device": "HP Android",
-    "updatedAt": 1797376903002
+    "updatedAt": 1797376910731
   },
   "latestNavigation": {
     "currentPathIds": [
       "root"
     ],
-    "activeTab": "database",
+    "activeTab": "certificate",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797376903002
+  "updatedAt": 1797376910731
 }
