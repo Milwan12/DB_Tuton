@@ -531,16 +531,16 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Membuka Penjelajah Database Tugas",
+    "action": "Membuka Status Tuton & Surat Semester 1",
     "device": "HP Android",
-    "updatedAt": 1797376915473
+    "updatedAt": 1797379182593
   },
   "latestNavigation": {
     "currentPathIds": [
       "root"
     ],
-    "activeTab": "database",
+    "activeTab": "certificate",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797376915473
+  "updatedAt": 1797379182593
 }
