@@ -1,0 +1,15 @@
+{
+  "studentNim": "059888616",
+  "studentName": "MUHAMMAD MILWAN KURNIAWAN",
+  "updatedAt": 1797338428966,
+  "credentials": [
+    {
+      "id": "fp-1797338428966",
+      "deviceLabel": "Laptop Windows",
+      "method": "Biometric Device Key (GitHub Verified)",
+      "credentialId": "DEVFP-457198a5369a37b94fb8ccd45fbb",
+      "signatureHash": "131a46cd7b51649fa17c56752c4f7e6517cb5eca3bb44097aa357135b1995b55",
+      "registeredAt": 1797338428966
+    }
+  ]
+}
