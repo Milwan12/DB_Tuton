@@ -1,7 +1,7 @@
 {
   "studentNim": "059888616",
   "studentName": "MUHAMMAD MILWAN KURNIAWAN",
-  "updatedAt": 1797338428966,
+  "updatedAt": 1797338481221,
   "credentials": [
     {
       "id": "fp-1797338428966",
@@ -10,6 +10,14 @@
       "credentialId": "DEVFP-457198a5369a37b94fb8ccd45fbb",
       "signatureHash": "131a46cd7b51649fa17c56752c4f7e6517cb5eca3bb44097aa357135b1995b55",
       "registeredAt": 1797338428966
+    },
+    {
+      "id": "fp-1797338481221",
+      "deviceLabel": "HP Android",
+      "method": "WebAuthn Hardware Biometric",
+      "credentialId": "ab+WZ+VNy4DUuI0YeTORiQ==",
+      "signatureHash": "48354cf483330bc283c0d906d21a981ffa285e2df7ae7bdff34e56289b48755f",
+      "registeredAt": 1797338481221
     }
   ]
 }
