@@ -531,16 +531,16 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Membuka Status Tuton & Surat Semester 1",
+    "action": "Membuka Transkrip Nilai LKAM",
     "device": "Laptop Windows",
-    "updatedAt": 1797421979696
+    "updatedAt": 1797421983267
   },
   "latestNavigation": {
     "currentPathIds": [
       "root"
     ],
-    "activeTab": "certificate",
+    "activeTab": "transcript",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797421979696
+  "updatedAt": 1797421983267
 }
