@@ -18,6 +18,8 @@
 
   <!-- html2pdf.js CDN untuk Unduh Surat Keterangan Resmi sebagai PDF -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 
   <!-- Konfigurasi Tema Akademik Universitas Terbuka -->
   <script>
@@ -735,9 +737,11 @@
 
     <!-- TAB TRANSKRIP NILAI BERDASARKAN LKAM TERLAMPIR -->
     <div id="view-tab-transcript" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-        <div class="flex flex-wrap justify-between gap-3 items-start"><div><h2 class="text-lg font-bold text-navy-900">Lembar Kemajuan Akademik Mahasiswa (LKAM)</h2><p class="text-xs text-slate-500 mt-1">Kurikulum 20252 • Data mata kuliah disalin dari LKAM yang Anda lampirkan.</p></div><span class="text-xs rounded-lg bg-amber-50 text-amber-800 border border-amber-200 px-3 py-2">Nilai belum tersedia pada dokumen sumber</span></div>
-        <div id="transcript-summary" class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-5"></div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap justify-between gap-3 items-start"><div><h2 class="text-lg font-bold text-navy-900">Lembar Kemajuan Akademik Mahasiswa (LKAM)</h2><p class="text-xs text-slate-500 mt-1">Unggah LKAM terbaru (PDF) untuk memperbarui nilai, mutu, kelulusan, masa, status, jumlah SKS, dan IPK.</p></div><span class="text-xs rounded-lg bg-blue-50 text-blue-800 border border-blue-200 px-3 py-2">Format mengikuti LKAM UT</span></div>
+        <div class="flex flex-wrap items-center gap-3"><label for="lkam-upload-input" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-navy-900 text-white text-xs font-semibold cursor-pointer"><i data-lucide="file-up" class="w-4 h-4"></i> Upload LKAM PDF</label><input id="lkam-upload-input" type="file" accept="application/pdf,.pdf" class="hidden"><span id="lkam-upload-status" class="text-xs text-slate-500">Belum ada file LKAM baru diproses.</span></div>
+        <div id="lkam-upload-preview" class="hidden rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs"></div>
+        <div id="transcript-summary" class="grid grid-cols-2 md:grid-cols-4 gap-3"></div>
       </div>
       <div id="transcript-table" class="space-y-4"></div>
       <p class="text-[11px] text-slate-500 bg-slate-100 rounded-xl p-3">Catatan: IPK pada LKAM sumber tercatat 0 karena seluruh nilai masih “-” dan mutu 0. Nilai/IPK tidak dibuat-buat; perhitungan akan berubah hanya jika data nilai resmi tersedia dan dimasukkan.</p>
@@ -3021,23 +3025,83 @@
       return /_[A-Z]{4}\d{4}/i.test(folderNode.name) || folderNode.id.startsWith('mk-');
     }
 
+    const LKAM_RESULTS_KEY = 'milwan_ut_lkam_results_v1';
+    function getLkamResults() { try { return JSON.parse(localStorage.getItem(LKAM_RESULTS_KEY) || '{}'); } catch { return {}; } }
     function renderTranscriptTab() {
-      const courses = LKAM_CURRICULUM;
-      const all = Object.entries(courses).flatMap(([sem, list]) => list.map(c => ({...c, semester:Number(sem)})));
+      const courses = LKAM_CURRICULUM, results = getLkamResults();
+      const all = Object.entries(courses).flatMap(([sem,list]) => list.map(c => ({...c, semester:Number(sem), ...(results[c.code] || {})})));
+      const attempted = all.filter(c => c.nilai && c.nilai !== '-' && c.nilai !== '—');
       const totalSks = all.reduce((n,c) => n + Number(c.sks || 0), 0);
+      const sksTaken = attempted.reduce((n,c) => n + Number(c.sks || 0), 0);
+      const totalMutu = all.reduce((n,c) => n + (Number(c.mutu) || 0), 0);
+      const ipkSks = all.filter(c => c.nilai && !['-','—'].includes(c.nilai) && !['D','E'].includes(String(c.nilai).toUpperCase())).reduce((n,c)=>n+Number(c.sks||0),0);
+      const ipk = ipkSks ? (totalMutu / ipkSks) : 0;
       const summary = document.getElementById('transcript-summary');
       summary.innerHTML = [
         ['Total Mata Kuliah', all.length], ['Jumlah SKS dalam Kurikulum', totalSks],
-        ['Jumlah SKS Ditempuh', '0'], ['SKS Alih Kredit', '0'],
-        ['SKS Kesetaraan / MK Lain', '0'], ['SKS Perhitungan IPK', '0'],
-        ['Jumlah Nilai Mutu', '0'], ['Total SKS Keseluruhan', '0'], ['IPK', '0 : 0 = 0']
+        ['Jumlah SKS Ditempuh', sksTaken], ['SKS Alih Kredit', '0'],
+        ['SKS Kesetaraan / MK Lain', '0'], ['SKS Perhitungan IPK', ipkSks],
+        ['Jumlah Nilai Mutu', totalMutu.toFixed(2)], ['Total SKS Keseluruhan', sksTaken], ['IPK', ipk.toFixed(2)]
       ].map(([label,value]) => `<div class="rounded-xl bg-slate-50 border border-slate-200 p-3"><p class="text-[11px] text-slate-500">${label}</p><p class="text-xl font-extrabold text-navy-900 mt-1">${value}</p></div>`).join('');
       document.getElementById('transcript-table').innerHTML = Object.entries(courses).map(([sem,list]) => `
         <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
           <h3 class="px-4 py-3 bg-navy-900 text-white text-sm font-bold">SEMESTER ${sem}</h3>
-          <div class="overflow-x-auto"><table class="w-full text-xs min-w-[760px]"><thead class="bg-slate-50 text-slate-600"><tr><th class="p-3 text-left">No.</th><th class="p-3 text-left">Kode Mata Kuliah</th><th class="p-3 text-left">Nama Mata Kuliah</th><th class="p-3 text-center">SKS</th><th class="p-3 text-center">Nilai</th><th class="p-3 text-center">Mutu</th><th class="p-3 text-center">Kelulusan</th><th class="p-3 text-center">Masa</th><th class="p-3 text-center">Status</th></tr></thead><tbody>${list.map((c,i)=>`<tr class="border-t border-slate-100"><td class="p-3">${i+1}</td><td class="p-3 font-mono">${c.code}</td><td class="p-3">${c.name}</td><td class="p-3 text-center">${c.sks}</td><td class="p-3 text-center">-</td><td class="p-3 text-center">0</td><td class="p-3 text-center">BL</td><td class="p-3 text-center">${c.code==='MKWN4101'?'ZZZZZ':'-'}</td><td class="p-3 text-center">${Number(sem)<=4 || Number(sem)>=7 ? 'I' : 'N'}</td></tr>`).join('')}</tbody></table></div>
+          <div class="overflow-x-auto"><table class="w-full text-xs min-w-[760px]"><thead class="bg-slate-50 text-slate-600"><tr><th class="p-3 text-left">No.</th><th class="p-3 text-left">Kode Mata Kuliah</th><th class="p-3 text-left">Nama Mata Kuliah</th><th class="p-3 text-center">SKS</th><th class="p-3 text-center">Nilai</th><th class="p-3 text-center">Mutu</th><th class="p-3 text-center">Kelulusan</th><th class="p-3 text-center">Masa</th><th class="p-3 text-center">Status</th></tr></thead><tbody>${list.map((c,i)=>{const r=results[c.code]||{};return `<tr class="border-t border-slate-100"><td class="p-3">${i+1}</td><td class="p-3 font-mono">${c.code}</td><td class="p-3">${c.name}</td><td class="p-3 text-center">${c.sks}</td><td class="p-3 text-center font-semibold">${r.nilai||'-'}</td><td class="p-3 text-center">${r.mutu??'0'}</td><td class="p-3 text-center">${r.kelulusan||'BL'}</td><td class="p-3 text-center">${r.masa|| (c.code==='MKWN4101'?'ZZZZZ':'-')}</td><td class="p-3 text-center">${r.status|| (Number(sem)<=4 || Number(sem)>=7 ? 'I' : 'N')}</td></tr>`}).join('')}</tbody></table></div>
         </section>`).join('');
     }
+
+    async function extractLkamPdf(file) {
+      if (!window.pdfjsLib) throw new Error('Pustaka pembaca PDF belum termuat. Periksa koneksi internet lalu muat ulang.');
+      pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      const pdf = await pdfjsLib.getDocument({data:bytes}).promise;
+      let text = '';
+      for (let pageNo=1; pageNo<=pdf.numPages; pageNo++) {
+        const page = await pdf.getPage(pageNo), content = await page.getTextContent();
+        let pageText = content.items.map(x=>x.str).join(' ');
+        if (pageText.replace(/\s/g,'').length < 80 && window.Tesseract) {
+          const viewport = page.getViewport({scale:2}); const canvas=document.createElement('canvas');
+          canvas.width=viewport.width; canvas.height=viewport.height;
+          await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;
+          const ocr=await Tesseract.recognize(canvas,'ind+eng'); pageText += ' ' + ocr.data.text;
+        }
+        text += '\n' + pageText;
+      }
+      return text;
+    }
+    function parseLkamText(text) {
+      const normalized = text.replace(/[–—]/g,'-').replace(/\s+/g,' ').toUpperCase();
+      const codes = Object.values(LKAM_CURRICULUM).flat().map(c=>c.code);
+      const found = {};
+      codes.forEach(code=>{
+        const at=normalized.indexOf(code); if(at<0)return;
+        const tail=normalized.slice(at+code.length, at+code.length+260);
+        const course=Object.values(LKAM_CURRICULUM).flat().find(c=>c.code===code);
+        const namePos=tail.indexOf(course.name.toUpperCase());
+        const after=namePos>=0?tail.slice(namePos+course.name.length):tail;
+        const tokens=after.match(/\b(?:AB|A|BC|B|CD|C|D|E|-|\d+(?:[.,]\d+)?|BL|LL|ZZZZZ|PI|I|N)\b/g)||[];
+        const grade=tokens.find(x=>/^(AB|A|BC|B|CD|C|D|E|-)$/.test(x));
+        const mutuToken=tokens.find((x,i)=>i>0&&/^\d+(?:[.,]\d+)?$/.test(x));
+        const statuses=tokens.filter(x=>['BL','LL'].includes(x));
+        const masa=tokens.find(x=>x==='ZZZZZ')||'-';
+        const status=tokens.slice(-1).find(x=>['I','N','PI'].includes(x))||'';
+        found[code]={nilai:grade||'-',mutu:mutuToken?Number(mutuToken.replace(',','.')):0,kelulusan:statuses[0]||'BL',masa,status};
+      });
+      return found;
+    }
+    document.getElementById('lkam-upload-input')?.addEventListener('change', async event => {
+      const file=event.target.files?.[0]; if(!file)return;
+      const status=document.getElementById('lkam-upload-status'),preview=document.getElementById('lkam-upload-preview');
+      status.textContent='Membaca dan mendeteksi data LKAM…'; preview.classList.remove('hidden'); preview.textContent='PDF sedang diproses. Untuk PDF hasil pindai, sistem mencoba OCR.';
+      try {
+        const text=await extractLkamPdf(file), parsed=parseLkamText(text), count=Object.keys(parsed).length;
+        if(!count) throw new Error('Kode mata kuliah LKAM tidak berhasil dikenali. Pastikan file merupakan LKAM UT yang terbaca jelas.');
+        preview.innerHTML=`<p class="font-bold text-emerald-800">Terdeteksi ${count} dari ${Object.values(LKAM_CURRICULUM).flat().length} kode mata kuliah.</p><p class="mt-1 text-slate-600">Periksa hasil pembacaan sebelum menerapkan. Data yang tidak terbaca akan mempertahankan nilai sebelumnya.</p><div class="mt-3 max-h-48 overflow-auto">${Object.entries(parsed).map(([code,r])=>`<div class="py-1 border-b border-slate-200">${code}: nilai ${r.nilai}, mutu ${r.mutu}, ${r.kelulusan}, masa ${r.masa}, status ${r.status||'-'}</div>`).join('')}</div><button id="applyLkamResults" class="mt-3 px-4 py-2 rounded-lg bg-emerald-700 text-white font-semibold">Terapkan hasil LKAM</button>`;
+        status.textContent=`File terbaca: ${file.name}`;
+        document.getElementById('applyLkamResults').onclick=()=>{const existing=getLkamResults();localStorage.setItem(LKAM_RESULTS_KEY,JSON.stringify({...existing,...parsed}));renderTranscriptTab();preview.innerHTML=`<p class="font-bold text-emerald-800">LKAM berhasil diperbarui.</p><p class="mt-1">Nilai, mutu, kelulusan, masa, status, dan ringkasan IPK pada tampilan telah diperbarui sesuai data yang terdeteksi.</p>`;};
+      } catch(error) { status.textContent='Gagal membaca LKAM.'; preview.innerHTML=`<p class="text-rose-700">${String(error.message||error)}</p><p class="mt-1 text-slate-600">Coba unggah PDF LKAM asli dengan kualitas lebih jelas. Hasil OCR perlu diperiksa karena PDF hasil pindai dapat mengandung kesalahan pembacaan.</p>`; }
+      event.target.value='';
+    });
 
     function renderDatabaseView() {
       updateStatsUI();
