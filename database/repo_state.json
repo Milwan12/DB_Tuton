@@ -531,17 +531,19 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Membuka direktori \"Tuton_Semester-1\"",
+    "action": "Membuka direktori \"BAHASA INDONESIA_MKWN4108\"",
     "device": "Laptop Windows",
-    "updatedAt": 1797425675574
+    "updatedAt": 1797425677928
   },
   "latestNavigation": {
     "currentPathIds": [
       "root",
-      "folder-1797281680083-eetgs"
+      "folder-1797281680083-eetgs",
+      "folder-1797281680083-w8hht",
+      "folder-1797281733724-a7xwx"
     ],
     "activeTab": "database",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797425675574
+  "updatedAt": 1797425677928
 }
