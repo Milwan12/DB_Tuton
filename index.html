@@ -473,16 +473,19 @@
             <span>Surat Keterangan &amp; Status Tuton</span>
           </button>
 
+          <a href="tuton.html" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition-all shrink-0" title="Buka absensi dan aktivitas Tuton">
+            <i data-lucide="clipboard-check" class="w-4 h-4 text-emerald-300"></i><span>Absensi &amp; Tuton</span>
+          </a>
           <button
             type="button"
-            data-tab="trash"
+            data-tab="transcript"
             class="nav-tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition-all shrink-0 cursor-pointer"
           >
-            <i data-lucide="trash-2" class="w-4 h-4 text-rose-400"></i>
-            <span>Sampah</span>
-            <span id="trash-count-badge" class="px-1.5 py-0.5 text-[10px] font-mono font-bold rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">
-              0
-            </span>
+            <i data-lucide="graduation-cap" class="w-4 h-4 text-gold-400"></i><span>Transkrip Nilai / LKAM</span>
+          </button>
+          <button type="button" data-tab="trash" class="nav-tab-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition-all shrink-0 cursor-pointer">
+            <i data-lucide="trash-2" class="w-4 h-4 text-rose-400"></i><span>Sampah</span>
+            <span id="trash-count-badge" class="px-1.5 py-0.5 text-[10px] font-mono font-bold rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">0</span>
           </button>
         </div>
       </div>
@@ -729,6 +732,16 @@
       <div id="cert-document-wrapper"></div>
     </div>
 
+
+    <!-- TAB TRANSKRIP NILAI BERDASARKAN LKAM TERLAMPIR -->
+    <div id="view-tab-transcript" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex flex-wrap justify-between gap-3 items-start"><div><h2 class="text-lg font-bold text-navy-900">Lembar Kemajuan Akademik Mahasiswa (LKAM)</h2><p class="text-xs text-slate-500 mt-1">Kurikulum 20252 • Data mata kuliah disalin dari LKAM yang Anda lampirkan.</p></div><span class="text-xs rounded-lg bg-amber-50 text-amber-800 border border-amber-200 px-3 py-2">Nilai belum tersedia pada dokumen sumber</span></div>
+        <div id="transcript-summary" class="grid grid-cols-2 md:grid-cols-4 gap-3 mt-5"></div>
+      </div>
+      <div id="transcript-table" class="space-y-4"></div>
+      <p class="text-[11px] text-slate-500 bg-slate-100 rounded-xl p-3">Catatan: IPK pada LKAM sumber tercatat 0 karena seluruh nilai masih “-” dan mutu 0. Nilai/IPK tidak dibuat-buat; perhitungan akan berubah hanya jika data nilai resmi tersedia dan dimasukkan.</p>
+    </div>
 
     <!-- =================================================================== -->
     <!-- KONTEN TAB 3: SAMPAH (RECYCLE BIN & PEMULIHAN FILE/FOLDER)          -->
@@ -2919,6 +2932,7 @@
       document.getElementById('view-tab-database').classList.toggle('hidden', tabName !== 'database');
       document.getElementById('view-tab-certificate').classList.toggle('hidden', tabName !== 'certificate');
       document.getElementById('view-tab-trash').classList.toggle('hidden', tabName !== 'trash');
+      document.getElementById('view-tab-transcript').classList.toggle('hidden', tabName !== 'transcript');
 
       renderCurriculumUI();
 
@@ -2928,6 +2942,8 @@
         renderCertificateTab();
       } else if (tabName === 'trash') {
         renderTrashTab();
+      } else if (tabName === 'transcript') {
+        renderTranscriptTab();
       }
       lucide.createIcons();
 
@@ -2935,7 +2951,8 @@
         const tabLabels = {
           database: 'Membuka Penjelajah Database Tugas',
           certificate: `Membuka Status Tuton & Surat Semester ${selectedCertSemester}`,
-          trash: 'Membuka Folder Sampah'
+          trash: 'Membuka Folder Sampah',
+          transcript: 'Membuka Transkrip Nilai LKAM'
         };
         syncFullStateToGitHub(tabLabels[tabName] || 'Berpindah tab', true);
       }
@@ -3002,6 +3019,24 @@
     function isLikelyCourseFolder(folderNode) {
       if (!folderNode || folderNode.type !== 'folder') return false;
       return /_[A-Z]{4}\d{4}/i.test(folderNode.name) || folderNode.id.startsWith('mk-');
+    }
+
+    function renderTranscriptTab() {
+      const courses = LKAM_CURRICULUM;
+      const all = Object.entries(courses).flatMap(([sem, list]) => list.map(c => ({...c, semester:Number(sem)})));
+      const totalSks = all.reduce((n,c) => n + Number(c.sks || 0), 0);
+      const summary = document.getElementById('transcript-summary');
+      summary.innerHTML = [
+        ['Total Mata Kuliah', all.length], ['Jumlah SKS dalam Kurikulum', totalSks],
+        ['Jumlah SKS Ditempuh', '0'], ['SKS Alih Kredit', '0'],
+        ['SKS Kesetaraan / MK Lain', '0'], ['SKS Perhitungan IPK', '0'],
+        ['Jumlah Nilai Mutu', '0'], ['Total SKS Keseluruhan', '0'], ['IPK', '0 : 0 = 0']
+      ].map(([label,value]) => `<div class="rounded-xl bg-slate-50 border border-slate-200 p-3"><p class="text-[11px] text-slate-500">${label}</p><p class="text-xl font-extrabold text-navy-900 mt-1">${value}</p></div>`).join('');
+      document.getElementById('transcript-table').innerHTML = Object.entries(courses).map(([sem,list]) => `
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <h3 class="px-4 py-3 bg-navy-900 text-white text-sm font-bold">SEMESTER ${sem}</h3>
+          <div class="overflow-x-auto"><table class="w-full text-xs min-w-[760px]"><thead class="bg-slate-50 text-slate-600"><tr><th class="p-3 text-left">No.</th><th class="p-3 text-left">Kode Mata Kuliah</th><th class="p-3 text-left">Nama Mata Kuliah</th><th class="p-3 text-center">SKS</th><th class="p-3 text-center">Nilai</th><th class="p-3 text-center">Mutu</th><th class="p-3 text-center">Kelulusan</th><th class="p-3 text-center">Masa</th><th class="p-3 text-center">Status</th></tr></thead><tbody>${list.map((c,i)=>`<tr class="border-t border-slate-100"><td class="p-3">${i+1}</td><td class="p-3 font-mono">${c.code}</td><td class="p-3">${c.name}</td><td class="p-3 text-center">${c.sks}</td><td class="p-3 text-center">-</td><td class="p-3 text-center">0</td><td class="p-3 text-center">BL</td><td class="p-3 text-center">${c.code==='MKWN4101'?'ZZZZZ':'-'}</td><td class="p-3 text-center">${Number(sem)<=4 || Number(sem)>=7 ? 'I' : 'N'}</td></tr>`).join('')}</tbody></table></div>
+        </section>`).join('');
     }
 
     function renderDatabaseView() {
