@@ -270,16 +270,16 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Membuka folder \"Database Utama\"",
+    "action": "Membuka Transkrip Nilai LKAM",
     "device": "Laptop Windows",
-    "updatedAt": 1797425695046
+    "updatedAt": 1797425699018
   },
   "latestNavigation": {
     "currentPathIds": [
       "root"
     ],
-    "activeTab": "database",
+    "activeTab": "transcript",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797425695046
+  "updatedAt": 1797425699018
 }
