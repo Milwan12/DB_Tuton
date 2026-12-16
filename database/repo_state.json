@@ -531,16 +531,17 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Membuka Penjelajah Database Tugas",
+    "action": "Membuka direktori \"Tuton_Semester-1\"",
     "device": "HP Android",
-    "updatedAt": 1797423483044
+    "updatedAt": 1797423485868
   },
   "latestNavigation": {
     "currentPathIds": [
-      "root"
+      "root",
+      "folder-1797281680083-eetgs"
     ],
     "activeTab": "database",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797423483044
+  "updatedAt": 1797423485868
 }
