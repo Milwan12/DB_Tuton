@@ -531,9 +531,9 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Membuka direktori \"BAHASA INDONESIA_MKWN4108\"",
+    "action": "Membuka Folder Sampah",
     "device": "Laptop Windows",
-    "updatedAt": 1797425677928
+    "updatedAt": 1797425682960
   },
   "latestNavigation": {
     "currentPathIds": [
@@ -542,8 +542,8 @@
       "folder-1797281680083-w8hht",
       "folder-1797281733724-a7xwx"
     ],
-    "activeTab": "database",
+    "activeTab": "trash",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797425677928
+  "updatedAt": 1797425682960
 }
