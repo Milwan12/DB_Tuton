@@ -531,17 +531,19 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Membuka direktori \"Tuton_Semester-1\"",
+    "action": "Membuka direktori \"BAHASA INDONESIA_MKWN4108\"",
     "device": "HP Android",
-    "updatedAt": 1797423485868
+    "updatedAt": 1797423488244
   },
   "latestNavigation": {
     "currentPathIds": [
       "root",
-      "folder-1797281680083-eetgs"
+      "folder-1797281680083-eetgs",
+      "folder-1797281680083-w8hht",
+      "folder-1797281733724-a7xwx"
     ],
     "activeTab": "database",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797423485868
+  "updatedAt": 1797423488244
 }
