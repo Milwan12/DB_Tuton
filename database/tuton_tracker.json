@@ -47,9 +47,10 @@
       "edits": 1,
       "records": {},
       "certificateDownloadedAt": null,
-      "updatedAt": 1797425336370,
+      "updatedAt": 1797425648254,
       "semester": 1,
-      "term": "2026/2027 (Ganjil)"
+      "term": "2026/2027 (Ganjil)",
+      "calendarEditCountV3": 1
     },
     "2026_2027_ganjil__semester_2": {
       "schedule": {
@@ -94,12 +95,13 @@
           "Diskusi"
         ]
       },
-      "edits": 1,
+      "edits": 0,
       "records": {},
       "certificateDownloadedAt": null,
-      "updatedAt": 1797425341242,
+      "updatedAt": 1797425577168,
       "semester": 2,
-      "term": "2026/2027 (Ganjil)"
+      "term": "2026/2027 (Ganjil)",
+      "calendarEditCountV3": 0
     },
     "2026_2027_ganjil__semester_8": {
       "schedule": {
@@ -144,12 +146,13 @@
           "Diskusi"
         ]
       },
-      "edits": 1,
+      "edits": 0,
       "records": {},
       "certificateDownloadedAt": null,
       "updatedAt": 1797424987573,
       "semester": 8,
-      "term": "2026/2027 (Ganjil)"
+      "term": "2026/2027 (Ganjil)",
+      "calendarEditCountV3": 0
     },
     "2026_2027_ganjil__semester_4": {
       "schedule": {
@@ -194,13 +197,116 @@
           "Diskusi"
         ]
       },
-      "edits": 1,
+      "edits": 0,
       "records": {},
       "certificateDownloadedAt": null,
-      "updatedAt": 1797425197322,
+      "updatedAt": 1797425636696,
       "semester": 4,
+      "term": "2026/2027 (Ganjil)",
+      "calendarEditCountV3": 0
+    },
+    "2026_2027_ganjil__semester_3": {
+      "schedule": {
+        "1": [
+          "2026-12-17",
+          "2026-12-18",
+          "Diskusi"
+        ],
+        "2": [
+          "2026-12-19",
+          "2026-12-20",
+          "Diskusi"
+        ],
+        "3": [
+          "2026-12-21",
+          "2026-12-22",
+          "Tugas"
+        ],
+        "4": [
+          "2026-12-23",
+          "2026-12-24",
+          "Diskusi"
+        ],
+        "5": [
+          "2026-12-25",
+          "2026-12-26",
+          "Tugas"
+        ],
+        "6": [
+          "2026-12-27",
+          "2026-12-28",
+          "Diskusi"
+        ],
+        "7": [
+          "2026-12-29",
+          "2026-12-30",
+          "Tugas"
+        ],
+        "8": [
+          "2026-12-31",
+          "2027-01-01",
+          "Diskusi"
+        ]
+      },
+      "edits": 0,
+      "calendarEditCountV3": 0,
+      "records": {},
+      "certificateDownloadedAt": null,
+      "updatedAt": 1797425630142,
+      "semester": 3,
+      "term": "2026/2027 (Ganjil)"
+    },
+    "2026_2027_ganjil__semester_7": {
+      "schedule": {
+        "1": [
+          "2026-12-17",
+          "2026-12-18",
+          "Diskusi"
+        ],
+        "2": [
+          "2026-12-19",
+          "2026-12-20",
+          "Diskusi"
+        ],
+        "3": [
+          "2026-12-21",
+          "2026-12-22",
+          "Tugas"
+        ],
+        "4": [
+          "2026-12-23",
+          "2026-12-24",
+          "Diskusi"
+        ],
+        "5": [
+          "2026-12-25",
+          "2026-12-26",
+          "Tugas"
+        ],
+        "6": [
+          "2026-12-27",
+          "2026-12-28",
+          "Diskusi"
+        ],
+        "7": [
+          "2026-12-29",
+          "2026-12-30",
+          "Tugas"
+        ],
+        "8": [
+          "2026-12-31",
+          "2027-01-01",
+          "Diskusi"
+        ]
+      },
+      "edits": 0,
+      "calendarEditCountV3": 0,
+      "records": {},
+      "certificateDownloadedAt": null,
+      "updatedAt": 1797425644208,
+      "semester": 7,
       "term": "2026/2027 (Ganjil)"
     }
   },
-  "updatedAt": 1797425341242
+  "updatedAt": 1797425648254
 }
