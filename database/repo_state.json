@@ -263,7 +263,7 @@
       },
       {
         "id": "folder-1797467524304-e79r",
-        "name": "Surat Pernyataan",
+        "name": "Surat_Pernyataan",
         "type": "folder",
         "children": []
       }
@@ -276,9 +276,9 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Membuat folder baru \"Surat Pernyataan\" di \"Database Utama\"",
+    "action": "Mengubah nama folder \"Surat Pernyataan\" menjadi \"Surat_Pernyataan\"",
     "device": "HP Android",
-    "updatedAt": 1797467524305
+    "updatedAt": 1797467535063
   },
   "latestNavigation": {
     "currentPathIds": [
@@ -287,5 +287,5 @@
     "activeTab": "database",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797467524305
+  "updatedAt": 1797467535063
 }
