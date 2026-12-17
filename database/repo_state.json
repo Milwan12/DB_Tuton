@@ -265,7 +265,17 @@
         "id": "folder-1797467524304-e79r",
         "name": "Surat_Pernyataan",
         "type": "folder",
-        "children": []
+        "children": [
+          {
+            "id": "file-1797467569017-bxcxb",
+            "name": "Surat_Keterangan_Tuton_Semester-1_059888616 (2).pdf",
+            "type": "file",
+            "ext": "pdf",
+            "size": 793311,
+            "course": "Surat_Pernyataan",
+            "githubPath": "database/files/file-1797467569017-bxcxb_Surat_Keterangan_Tuton_Semester-1_059888616__2_.pdf"
+          }
+        ]
       }
     ]
   },
@@ -276,9 +286,9 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Membuka Penjelajah Database Tugas",
+    "action": "Mengunggah 1 berkas (Surat_Keterangan_Tuton_Semester-1_059888616 (2).pdf) ke \"Surat_Pernyataan\"",
     "device": "HP Android",
-    "updatedAt": 1797467556906
+    "updatedAt": 1797467575766
   },
   "latestNavigation": {
     "currentPathIds": [
@@ -288,5 +298,5 @@
     "activeTab": "database",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797467556906
+  "updatedAt": 1797467575766
 }
