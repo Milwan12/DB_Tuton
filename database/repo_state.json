@@ -286,17 +286,17 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Mengunggah 1 berkas (Surat_Keterangan_Tuton_Semester-1_059888616 (2).pdf) ke \"Surat_Pernyataan\"",
+    "action": "Membuka Status Tuton & Surat Semester 1",
     "device": "HP Android",
-    "updatedAt": 1797467575766
+    "updatedAt": 1797467599299
   },
   "latestNavigation": {
     "currentPathIds": [
       "root",
       "folder-1797467524304-e79r"
     ],
-    "activeTab": "database",
+    "activeTab": "certificate",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797467575766
+  "updatedAt": 1797467599299
 }
