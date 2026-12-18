@@ -286,16 +286,16 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Membuka Status Tuton & Surat Semester 1",
+    "action": "Memeriksa kelengkapan Tuton Semester 2",
     "device": "Laptop Windows",
-    "updatedAt": 1797597280141
+    "updatedAt": 1797597289957
   },
   "latestNavigation": {
     "currentPathIds": [
       "root"
     ],
     "activeTab": "certificate",
-    "selectedCertSemester": 1
+    "selectedCertSemester": 2
   },
-  "updatedAt": 1797597280141
+  "updatedAt": 1797597289957
 }
