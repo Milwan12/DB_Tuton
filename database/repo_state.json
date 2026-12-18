@@ -286,16 +286,16 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Membuka Transkrip Nilai LKAM",
-    "device": "HP Android",
-    "updatedAt": 1797561492332
+    "action": "Membuka Penjelajah Database Tugas",
+    "device": "Laptop Windows",
+    "updatedAt": 1797597253128
   },
   "latestNavigation": {
     "currentPathIds": [
       "root"
     ],
-    "activeTab": "transcript",
+    "activeTab": "database",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797561492332
+  "updatedAt": 1797597253128
 }
