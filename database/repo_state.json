@@ -274,6 +274,15 @@
             "size": 793311,
             "course": "Surat_Pernyataan",
             "githubPath": "database/files/file-1797467569017-bxcxb_Surat_Keterangan_Tuton_Semester-1_059888616__2_.pdf"
+          },
+          {
+            "id": "file-1797692117972-qcjaq",
+            "name": "SURAT PERNYATAAN PERSETUJUAN.pdf",
+            "type": "file",
+            "ext": "pdf",
+            "size": 179690,
+            "course": "Surat_Pernyataan",
+            "githubPath": "database/files/file-1797692117972-qcjaq_SURAT_PERNYATAAN_PERSETUJUAN.pdf"
           }
         ]
       }
@@ -286,9 +295,9 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Membuka direktori \"Surat_Pernyataan\"",
+    "action": "Mengunggah 1 berkas (SURAT PERNYATAAN PERSETUJUAN.pdf) ke \"Surat_Pernyataan\"",
     "device": "Laptop Windows",
-    "updatedAt": 1797692082553
+    "updatedAt": 1797692120585
   },
   "latestNavigation": {
     "currentPathIds": [
@@ -298,5 +307,5 @@
     "activeTab": "database",
     "selectedCertSemester": 2
   },
-  "updatedAt": 1797692082553
+  "updatedAt": 1797692120585
 }
