@@ -274,30 +274,44 @@
             "size": 793311,
             "course": "Surat_Pernyataan",
             "githubPath": "database/files/file-1797467569017-bxcxb_Surat_Keterangan_Tuton_Semester-1_059888616__2_.pdf"
-          },
-          {
-            "id": "file-1797692117972-qcjaq",
-            "name": "SURAT PERNYATAAN PERSETUJUAN.pdf",
-            "type": "file",
-            "ext": "pdf",
-            "size": 179690,
-            "course": "Surat_Pernyataan",
-            "githubPath": "database/files/file-1797692117972-qcjaq_SURAT_PERNYATAAN_PERSETUJUAN.pdf"
           }
         ]
       }
     ]
   },
-  "trashItems": [],
+  "trashItems": [
+    {
+      "trashId": "trash-1797692498233-rhln",
+      "deletedAt": "2026-12-19T15:01:38.233Z",
+      "originalParentId": "folder-1797467524304-e79r",
+      "originalPathIds": [
+        "root",
+        "folder-1797467524304-e79r"
+      ],
+      "originalPathNames": [
+        "Database Utama",
+        "Surat_Pernyataan"
+      ],
+      "node": {
+        "id": "file-1797692117972-qcjaq",
+        "name": "SURAT PERNYATAAN PERSETUJUAN.pdf",
+        "type": "file",
+        "ext": "pdf",
+        "size": 179690,
+        "course": "Surat_Pernyataan",
+        "githubPath": "database/files/file-1797692117972-qcjaq_SURAT_PERNYATAAN_PERSETUJUAN.pdf"
+      }
+    }
+  ],
   "activeCurriculum": {
     "label": "Tuton_Semester-1",
     "semesterNumber": 1,
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Mengunggah 1 berkas (SURAT PERNYATAAN PERSETUJUAN.pdf) ke \"Surat_Pernyataan\"",
+    "action": "Memindahkan \"SURAT PERNYATAAN PERSETUJUAN.pdf\" ke Sampah",
     "device": "Laptop Windows",
-    "updatedAt": 1797692120585
+    "updatedAt": 1797692498234
   },
   "latestNavigation": {
     "currentPathIds": [
@@ -307,5 +321,5 @@
     "activeTab": "database",
     "selectedCertSemester": 2
   },
-  "updatedAt": 1797692120585
+  "updatedAt": 1797692498234
 }
