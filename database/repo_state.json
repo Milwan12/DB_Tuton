@@ -274,6 +274,15 @@
             "size": 793311,
             "course": "Surat_Pernyataan",
             "githubPath": "database/files/file-1797467569017-bxcxb_Surat_Keterangan_Tuton_Semester-1_059888616__2_.pdf"
+          },
+          {
+            "id": "file-1797692505911-udyo2",
+            "name": "PERNYATAAN IZIN ARIL.pdf",
+            "type": "file",
+            "ext": "pdf",
+            "size": 181256,
+            "course": "Surat_Pernyataan",
+            "githubPath": "database/files/file-1797692505911-udyo2_PERNYATAAN_IZIN_ARIL.pdf"
           }
         ]
       }
@@ -309,9 +318,9 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Memindahkan \"SURAT PERNYATAAN PERSETUJUAN.pdf\" ke Sampah",
+    "action": "Mengunggah 1 berkas (PERNYATAAN IZIN ARIL.pdf) ke \"Surat_Pernyataan\"",
     "device": "Laptop Windows",
-    "updatedAt": 1797692498234
+    "updatedAt": 1797692509048
   },
   "latestNavigation": {
     "currentPathIds": [
@@ -321,5 +330,5 @@
     "activeTab": "database",
     "selectedCertSemester": 2
   },
-  "updatedAt": 1797692498234
+  "updatedAt": 1797692509048
 }
