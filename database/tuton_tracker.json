@@ -496,7 +496,7 @@
         }
       },
       "certificateDownloadedAt": null,
-      "updatedAt": 1797737783704,
+      "updatedAt": 1797737818898,
       "semester": 1,
       "term": "2026/2027 (Ganjil)",
       "calendarEditCountV3": 3
@@ -757,5 +757,5 @@
       "term": "2026/2027 (Ganjil)"
     }
   },
-  "updatedAt": 1797737783704
+  "updatedAt": 1797737818898
 }
