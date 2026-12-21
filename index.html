@@ -4124,56 +4124,65 @@
       requestAnimationFrame(() => updateA4PreviewScale());
 
       document.getElementById('btn-print-certificate').addEventListener('click', () => window.print());
+
       document.getElementById('btn-download-certificate-pdf').addEventListener('click', async () => {
+        const btn = document.getElementById('btn-download-certificate-pdf');
         const originalArticle = document.getElementById('printable-certificate-area');
-        if (!originalArticle) return;
+        if (!originalArticle) {
+          showToast('Area surat tidak ditemukan. Pastikan semua mata kuliah sudah 3/3.', 'error');
+          return;
+        }
+
+        const originalBtnHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin text-gold-400"></i><span>Memproses PDF...</span>`;
+        lucide.createIcons();
 
         const filename = `Surat_Keterangan_Tuton_Semester-${status.semester}_${STUDENT_PROFILE.nim}.pdf`;
         showToast('Menyiapkan dokumen PDF ukuran A4 (1 halaman penuh)...', 'info');
 
         if (typeof html2pdf !== 'undefined') {
-          // Render logo SVG ke PNG Data-URI via Canvas terlebih dahulu agar 100% tajam di html2canvas
+          // Konversi logo SVG Data-URI ke PNG Data-URI via Canvas agar 100% muncul di PDF
           const logoImg = originalArticle.querySelector('img[alt="Logo Resmi Universitas Terbuka"]');
           let pngLogoUrl = null;
           if (logoImg) {
             try {
               const canvas = document.createElement('canvas');
-              canvas.width = 240;
-              canvas.height = 245;
+              canvas.width = 480;
+              canvas.height = 490;
               const ctx = canvas.getContext('2d');
-              ctx.drawImage(logoImg, 0, 0, 240, 245);
+              ctx.drawImage(logoImg, 0, 0, 480, 490);
               pngLogoUrl = canvas.toDataURL('image/png');
-            } catch (e) {}
+            } catch (e) {
+              console.warn('Konversi logo canvas dilewati:', e);
+            }
           }
 
-          const offscreenHost = document.createElement('div');
-          offscreenHost.style.cssText = [
+          // Gunakan overlay render yang aktif di viewport agar html2canvas tidak menghasilkan PDF kosong
+          const renderHost = document.createElement('div');
+          renderHost.style.cssText = [
             'position: fixed',
             'left: 0',
             'top: 0',
-            'width: 794px',
-            'height: 1122px',
-            'z-index: -9999',
+            'width: 210mm',
+            'height: 297mm',
             'background: #ffffff',
-            'margin: 0',
-            'padding: 0',
-            'overflow: hidden',
-            'pointer-events: none'
+            'z-index: 99999',
+            'opacity: 0',
+            'pointer-events: none',
+            'overflow: hidden'
           ].join('; ');
 
           const clonedSheet = originalArticle.cloneNode(true);
           clonedSheet.removeAttribute('id');
           clonedSheet.classList.remove('shadow-2xl', 'border', 'border-slate-300');
           clonedSheet.style.cssText = [
-            'width: 794px',
-            'height: 1122px',
-            'min-height: 1122px',
-            'max-height: 1122px',
-            'padding: 38px 50px 34px 54px',
+            'width: 210mm',
+            'height: 297mm',
+            'min-height: 297mm',
+            'max-height: 297mm',
+            'padding: 12mm 14mm 10mm 14mm',
             'box-sizing: border-box',
-            'position: relative',
-            'left: 0',
-            'top: 0',
             'margin: 0',
             'transform: none',
             'box-shadow: none',
@@ -4190,43 +4199,51 @@
             if (clonedImg) clonedImg.src = pngLogoUrl;
           }
 
-          offscreenHost.appendChild(clonedSheet);
-          document.body.appendChild(offscreenHost);
+          renderHost.appendChild(clonedSheet);
+          document.body.appendChild(renderHost);
 
           try {
+            // Beri jeda 1 frame agar DOM dan gambar benar-benar siap di-render
+            await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 120)));
+
             await html2pdf()
               .set({
                 margin: 0,
                 filename,
-                image: { type: 'jpeg', quality: 0.99 },
+                image: { type: 'jpeg', quality: 0.98 },
                 html2canvas: {
                   scale: 2,
                   useCORS: true,
-                  width: 794,
-                  height: 1122,
-                  windowWidth: 794,
-                  windowHeight: 1122,
-                  x: 0,
-                  y: 0,
+                  allowTaint: true,
+                  backgroundColor: '#ffffff',
+                  logging: false,
                   scrollX: 0,
                   scrollY: 0
                 },
                 jsPDF: {
-                  unit: 'px',
-                  format: [794, 1123],
-                  orientation: 'portrait',
-                  hotfixes: ['px_scaling']
+                  unit: 'mm',
+                  format: 'a4',
+                  orientation: 'portrait'
                 }
               })
               .from(clonedSheet)
               .save();
-            showToast(`Berhasil mengunduh "${filename}" (Ukuran A4, tepat 1 halaman).`, 'success');
+
+            showToast(`Berhasil mengunduh "${filename}".`, 'success');
+          } catch (err) {
+            console.error('Error html2pdf:', err);
+            showToast('Unduh otomatis terkendala, membuka dialog Cetak / Simpan sebagai PDF...', 'error');
+            window.print();
           } finally {
-            if (offscreenHost.parentNode) {
-              offscreenHost.parentNode.removeChild(offscreenHost);
-            }
+            if (renderHost.parentNode) renderHost.parentNode.removeChild(renderHost);
+            btn.disabled = false;
+            btn.innerHTML = originalBtnHtml;
+            lucide.createIcons();
           }
         } else {
+          btn.disabled = false;
+          btn.innerHTML = originalBtnHtml;
+          lucide.createIcons();
           window.print();
         }
       });
