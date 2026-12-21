@@ -318,16 +318,17 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Membuka folder \"Database Utama\"",
+    "action": "Membuka direktori \"Surat_Pernyataan\"",
     "device": "Laptop Windows",
-    "updatedAt": 1797847905500
+    "updatedAt": 1797847907656
   },
   "latestNavigation": {
     "currentPathIds": [
-      "root"
+      "root",
+      "folder-1797467524304-e79r"
     ],
     "activeTab": "database",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797847905500
+  "updatedAt": 1797847907656
 }
