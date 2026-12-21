@@ -318,16 +318,17 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Membuka folder \"Database Utama\"",
-    "device": "Laptop Windows",
-    "updatedAt": 1797737835457
+    "action": "Membuka direktori \"Tuton_Semester-1\"",
+    "device": "Perangkat Linux",
+    "updatedAt": 1797825521162
   },
   "latestNavigation": {
     "currentPathIds": [
-      "root"
+      "root",
+      "folder-1797281680083-eetgs"
     ],
     "activeTab": "database",
-    "selectedCertSemester": 2
+    "selectedCertSemester": 1
   },
-  "updatedAt": 1797737835457
+  "updatedAt": 1797825521162
 }
