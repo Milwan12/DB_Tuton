@@ -224,30 +224,74 @@ $('certificateBtn').onclick = async () => {
 
   $('downloadCertificate').onclick = async () => {
     const dlBtn = $('downloadCertificate');
+    const docEl = $('certificateDocument');
+    if (!docEl) return;
+
     dlBtn.disabled = true;
-    dlBtn.textContent = 'Menyiapkan PDF...';
+    dlBtn.textContent = 'Menyiapkan PDF A4...';
+
+    const prevBorder = docEl.style.border;
+    const prevShadow = docEl.style.boxShadow;
+    const logoImg = docEl.querySelector('img[alt="Logo Universitas Terbuka"]');
+    const prevLogoSrc = logoImg ? logoImg.src : null;
+
     try {
-      await html2pdf()
-        .set({
-          margin: 0,
-          filename: `Surat_Pernyataan_Tuton_Semester-${semester}_${termKey()}.pdf`,
-          image: { type: 'jpeg', quality: 0.98 },
-          html2canvas: { scale: 2, useCORS: true, allowTaint: true, backgroundColor: '#ffffff' },
-          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-        })
-        .from($('certificateDocument'))
-        .save();
+      // Konversi logo SVG ke PNG Data-URI agar tidak hilang di html2canvas
+      if (logoImg) {
+        try {
+          const c = document.createElement('canvas');
+          c.width = 480;
+          c.height = 490;
+          c.getContext('2d').drawImage(logoImg, 0, 0, 480, 490);
+          logoImg.src = c.toDataURL('image/png');
+        } catch (err) {}
+      }
+
+      docEl.style.border = 'none';
+      docEl.style.boxShadow = 'none';
+      await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 150)));
+
+      const filename = `Surat_Pernyataan_Tuton_Semester-${semester}_${termKey()}.pdf`;
+      const worker = html2pdf().set({
+        margin: 0,
+        filename,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: {
+          scale: 2,
+          useCORS: true,
+          allowTaint: true,
+          backgroundColor: '#ffffff',
+          logging: false,
+          scrollX: 0,
+          scrollY: 0
+        },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      }).from(docEl);
+
+      // Pastikan tepat 1 halaman A4 penuh (210mm x 297mm) tanpa blank putih atau halaman berlebih
+      const canvas = await worker.toCanvas().get('canvas');
+      const pdf = await worker.toPdf().get('pdf');
+      const imgData = canvas.toDataURL('image/jpeg', 0.98);
+      while (pdf.internal.getNumberOfPages() > 1) {
+        pdf.deletePage(pdf.internal.getNumberOfPages());
+      }
+      pdf.setPage(1);
+      pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297);
+      pdf.save(filename);
 
       certificateDownloadedAt = new Date().toISOString();
       saveLocal();
       const ok = await syncToCloud('Menyimpan bukti unduhan surat pernyataan');
-      alert(ok ? 'PDF berhasil diunduh dan status tersimpan di GitHub.' : 'PDF berhasil diunduh. Status belum tersinkron ke GitHub.');
+      alert(ok ? 'PDF (1 halaman A4) berhasil diunduh dan status tersimpan di GitHub.' : 'PDF (1 halaman A4) berhasil diunduh. Status belum tersinkron ke GitHub.');
       maybeAutoAdvance();
     } catch (e) {
       console.error(e);
       alert('Gagal membuat PDF otomatis. Membuka dialog Cetak / Simpan sebagai PDF.');
       window.print();
     } finally {
+      if (logoImg && prevLogoSrc) logoImg.src = prevLogoSrc;
+      docEl.style.border = prevBorder;
+      docEl.style.boxShadow = prevShadow;
       dlBtn.disabled = false;
       dlBtn.textContent = 'Unduh PDF Surat Pernyataan';
     }
