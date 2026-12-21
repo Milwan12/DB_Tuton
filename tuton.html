@@ -36,7 +36,7 @@ body{font-family:Inter,system-ui,sans-serif}.signature{touch-action:none;backgro
 <div id="connectionNotice" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm"></div>
 </section>
 <div class="grid grid-cols-1 lg:grid-cols-[290px_1fr] gap-5"><aside class="bg-white rounded-2xl border border-slate-200 p-4 h-fit"><h3 class="font-bold mb-3">Mata Kuliah Semester <span id="sideSemester">1</span></h3><div id="courseList" class="space-y-2"></div></aside><section class="space-y-4"><div id="coursePanel" class="bg-white rounded-2xl border border-slate-200 p-5"><p class="text-sm text-slate-500">Pilih mata kuliah untuk melihat sesi 1–8.</p></div><div id="sessionEditor" class="hidden bg-white rounded-2xl border border-slate-200 p-5"></div></section></div>
-<div id="certificateArea" class="hidden bg-white border border-slate-200 rounded-2xl p-6"></div>
+<div id="certificateArea" class="hidden bg-white border border-slate-200 rounded-2xl p-0 overflow-x-auto"></div>
 <p class="text-xs text-slate-500 px-1">Penyimpanan lintas perangkat menggunakan file <code>database/tuton_tracker.json</code> pada repository GitHub yang sama dengan Database Utama. Hubungkan repository pada halaman Database Utama di setiap perangkat.</p>
 </main>
 <script>
@@ -134,9 +134,47 @@ const pad=$('signaturePad');let ctx=pad.getContext('2d'),drawing=false,ink=false
 const markEditorDirty=()=>{editorDirty=true;};
 $('attendanceCheck').addEventListener('change',markEditorDirty);$('activityText').addEventListener('input',markEditorDirty);$('signName').addEventListener('input',markEditorDirty);$('signConfirm').addEventListener('change',markEditorDirty);ctx.lineWidth=3;ctx.lineCap='round';ctx.strokeStyle='#0f172a';const pos=e=>{const q=pad.getBoundingClientRect();return{x:(e.clientX-q.left)*pad.width/q.width,y:(e.clientY-q.top)*pad.height/q.height};};pad.addEventListener('pointerdown',e=>{if(r.completed||!open)return;markEditorDirty();drawing=true;ink=true;pad.setPointerCapture(e.pointerId);const q=pos(e);ctx.beginPath();ctx.moveTo(q.x,q.y);});pad.addEventListener('pointermove',e=>{if(!drawing)return;const q=pos(e);ctx.lineTo(q.x,q.y);ctx.stroke();});['pointerup','pointercancel'].forEach(ev=>pad.addEventListener(ev,()=>{drawing=false;pad.dataset.ink=ink?'1':'0';}));if(r.signatureImage){const img=new Image();img.onload=()=>ctx.drawImage(img,0,0,pad.width,pad.height);img.src=r.signatureImage;ink=true;pad.dataset.ink='1';}else pad.dataset.ink='0';$('clearSignature').onclick=()=>{ctx.clearRect(0,0,pad.width,pad.height);ink=false;pad.dataset.ink='0';markEditorDirty();};$('saveSession').onclick=async()=>{const attendance=$('attendanceCheck').checked,content=$('activityText').value.trim(),signature=$('signName').value.trim();if(!attendance||!content||!signature||!$('signConfirm').checked||!$('signaturePad').dataset.ink)return alert('Lengkapi absensi, aktivitas, nama, tanda tangan, dan konfirmasi.');if(!windowOpen(n))return alert('Periode sesi sudah ditutup.');if(get(c,n).completed)return alert('Sesi hanya dapat ditandatangani satu kali.');records[`${c}__${n}`]={attendance,content,signature,signatureImage:$('signaturePad').toDataURL('image/png'),signedAt:new Date().toISOString(),completed:true};saveLocal();editorDirty=false;render();const ok=await syncToCloud(`Menyimpan absensi dan aktivitas ${c} sesi ${n}`);alert(ok?'Sesi tersimpan dan tersinkron ke GitHub.':'Sesi tersimpan pada perangkat ini, tetapi sinkronisasi gagal. Hubungkan GitHub dan tekan Sinkronkan.');};}
 function renderCertificateStatus(){const unlocked=certificateUnlocked();$('certificateBtn').textContent=unlocked?'Unduh Surat Pernyataan':'Surat Pernyataan (terkunci)';$('certificateBtn').disabled=!unlocked;$('certificateBtn').classList.toggle('opacity-50',!unlocked);}
+async function exportCertificatePdf(){
+  const doc=$('certificateDocument');
+  const btn=$('downloadCertificate');
+  if(!doc) throw new Error('Elemen surat pernyataan tidak ditemukan.');
+  if(btn){btn.disabled=true;btn.textContent='Menyiapkan PDF…';}
+  try{
+    // Tunggu browser menyelesaikan layout sebelum elemen dirender menjadi PDF.
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    if(typeof window.html2pdf==='function'){
+      await window.html2pdf().set({
+        margin:0,
+        filename:`Surat_Pernyataan_Absensi_Tuton_Semester-${semester}_${termKey()}.pdf`,
+        image:{type:'jpeg',quality:.98},
+        html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',scrollX:0,scrollY:0,windowWidth:doc.scrollWidth},
+        jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},
+        pagebreak:{mode:['css','legacy']}
+      }).from(doc).save();
+      certificateDownloadedAt=new Date().toISOString();
+      saveLocal();
+      const ok=await syncToCloud('Menyimpan bukti unduhan surat pernyataan');
+      alert(ok?'Surat pernyataan berhasil diunduh dalam format PDF A4 dan statusnya tersimpan di GitHub.':'PDF A4 berhasil dibuat. Status unduhan belum tersinkron ke GitHub.');
+      maybeAutoAdvance();
+    }else{
+      // Cadangan bila pustaka PDF dari CDN tidak dapat dimuat (mis. koneksi dibatasi).
+      alert('Fitur PDF otomatis tidak dapat dimuat. Silakan pilih “Simpan sebagai PDF” pada jendela cetak berikutnya.');
+      window.print();
+    }
+  }catch(e){
+    console.error('Gagal membuat PDF surat pernyataan:',e);
+    alert(`Surat belum berhasil diunduh. ${e.message||'Silakan gunakan tombol Cetak sebagai alternatif.'}`);
+  }finally{
+    if(btn){btn.disabled=false;btn.textContent='Unduh PDF A4';}
+  }
+}
 $('certificateBtn').onclick=async()=>{
-  if(!certificateUnlocked()){alert(`Surat baru tersedia setelah seluruh ${totalCount()} sesi diselesaikan dan periode sesi 8 berakhir.`);return;}
-  const area=$('certificateArea');area.classList.remove('hidden');
+  if(!certificateUnlocked()){
+    alert(`Surat baru tersedia setelah seluruh ${totalCount()} sesi diselesaikan dan periode sesi 8 berakhir.`);
+    return;
+  }
+  const area=$('certificateArea');
+  area.classList.remove('hidden');
   const issuedDate=new Date().toLocaleDateString('id-ID',{day:'long',month:'long',year:'numeric'});
   area.innerHTML=`
     <article id="certificateDocument" class="doc">
@@ -161,18 +199,12 @@ $('certificateBtn').onclick=async()=>{
       <div class="signature-block"><p style="margin:0">Dibuat pada tanggal, ${issuedDate}</p><p style="margin:2mm 0 0">Yang membuat pernyataan,</p><div class="signature-space"></div><p style="font-weight:bold;text-decoration:underline;margin:0">${esc(STUDENT.name)}</p><p style="margin:0">NIM ${esc(STUDENT.nim)}</p></div>
       <div class="document-note">DOKUMEN PRIBADI MAHASISWA — dibuat melalui portal pencatatan pribadi Absensi &amp; Aktivitas Tutorial Online. Bukan surat keterangan, sertifikat, atau dokumen pengesahan yang diterbitkan Universitas Terbuka.</div>
     </article>
-    <div id="certificateActions" class="max-w-3xl mx-auto mt-4 flex flex-wrap gap-2"><button id="downloadCertificate" class="px-4 py-2 bg-emerald-700 text-white rounded-lg">Unduh PDF A4</button><button id="printCertificate" class="px-4 py-2 bg-slate-700 text-white rounded-lg">Cetak</button></div>`;
+    <div id="certificateActions" class="max-w-3xl mx-auto mt-4 flex flex-wrap gap-2"><button id="downloadCertificate" type="button" class="px-4 py-2 bg-emerald-700 text-white rounded-lg">Unduh PDF A4</button><button id="printCertificate" type="button" class="px-4 py-2 bg-slate-700 text-white rounded-lg">Cetak</button></div>`;
   area.scrollIntoView({behavior:'smooth'});
   $('printCertificate').onclick=()=>window.print();
-  $('downloadCertificate').onclick=async()=>{
-    const doc=$('certificateDocument'),btn=$('downloadCertificate');btn.disabled=true;btn.textContent='Menyiapkan PDF…';
-    try{
-      await html2pdf().set({margin:0,filename:`Surat_Pernyataan_Absensi_Tuton_Semester-${semester}_${termKey()}.pdf`,image:{type:'jpeg',quality:.98},html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',scrollX:0,scrollY:0},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['avoid-all','css','legacy']}}).from(doc).save();
-      certificateDownloadedAt=new Date().toISOString();saveLocal();const ok=await syncToCloud('Menyimpan bukti unduhan surat pernyataan');
-      alert(ok?'PDF A4 berhasil dibuat dan status unduhan tersimpan di GitHub.':'PDF A4 berhasil dibuat. Status unduhan belum tersinkron ke GitHub.');maybeAutoAdvance();
-    }catch(e){console.error(e);alert('PDF belum berhasil dibuat. Silakan coba kembali.');}
-    finally{btn.disabled=false;btn.textContent='Unduh PDF A4';}
-  };
+  $('downloadCertificate').onclick=exportCertificatePdf;
+  // Tombol utama sekarang langsung membuat/mengunduh surat, tidak berhenti pada pratinjau.
+  await exportCertificatePdf();
 };
 function nextTermLabel(t){return t.includes('(Ganjil)')?t.replace('(Ganjil)','(Genap)'):t.includes('(Genap)')?t.replace('(Genap)','(Ganjil)'):t+' berikutnya';}
 function maybeAutoAdvance(){if(!certificateDownloadedAt||new Date().toISOString().slice(0,10)<=maxEnd())return;const old=termKey();if(semester<8){semester++;}else{semester=1;term=nextTermLabel(term);$('academicTerm').value=term;}$('semesterSelect').value=String(semester);selectedCourse=COURSES[semester][0];records={};schedule=structuredClone(DEFAULT_SCHEDULE);edits=0;certificateDownloadedAt=null;saveLocal();render();syncToCloud(`Memulai arsip semester ${semester} setelah surat semester sebelumnya diunduh`);$('resetNotice').classList.remove('hidden');$('resetNotice').textContent=`Semester sebelumnya (${old.replaceAll('_',' ')}) telah diarsipkan di GitHub. Tracker beralih ke Semester ${semester}; data semester terdahulu tetap tersimpan dan tidak dihapus.`;}
