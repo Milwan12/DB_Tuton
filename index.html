@@ -4128,6 +4128,8 @@
       document.getElementById('btn-download-certificate-pdf').addEventListener('click', async () => {
         const btn = document.getElementById('btn-download-certificate-pdf');
         const originalArticle = document.getElementById('printable-certificate-area');
+        const stage = document.getElementById('cert-a4-stage');
+        const wrapper = document.getElementById('cert-a4-wrapper');
         if (!originalArticle) {
           showToast('Area surat tidak ditemukan. Pastikan semua mata kuliah sudah 3/3.', 'error');
           return;
@@ -4141,106 +4143,97 @@
         const filename = `Surat_Keterangan_Tuton_Semester-${status.semester}_${STUDENT_PROFILE.nim}.pdf`;
         showToast('Menyiapkan dokumen PDF ukuran A4 (1 halaman penuh)...', 'info');
 
-        if (typeof html2pdf !== 'undefined') {
-          // Konversi logo SVG Data-URI ke PNG Data-URI via Canvas agar 100% muncul di PDF
-          const logoImg = originalArticle.querySelector('img[alt="Logo Resmi Universitas Terbuka"]');
-          let pngLogoUrl = null;
-          if (logoImg) {
-            try {
-              const canvas = document.createElement('canvas');
-              canvas.width = 480;
-              canvas.height = 490;
-              const ctx = canvas.getContext('2d');
-              ctx.drawImage(logoImg, 0, 0, 480, 490);
-              pngLogoUrl = canvas.toDataURL('image/png');
-            } catch (e) {
-              console.warn('Konversi logo canvas dilewati:', e);
-            }
-          }
+        // Simpan state transform & style agar dapat dikembalikan setelah render selesai
+        const prevStageTransform = stage ? stage.style.transform : '';
+        const prevWrapperWidth = wrapper ? wrapper.style.width : '';
+        const prevWrapperHeight = wrapper ? wrapper.style.height : '';
+        const prevShadow = originalArticle.className;
 
-          // Gunakan overlay render yang aktif di viewport agar html2canvas tidak menghasilkan PDF kosong
-          const renderHost = document.createElement('div');
-          renderHost.style.cssText = [
-            'position: fixed',
-            'left: 0',
-            'top: 0',
-            'width: 210mm',
-            'height: 297mm',
-            'background: #ffffff',
-            'z-index: 99999',
-            'opacity: 0',
-            'pointer-events: none',
-            'overflow: hidden'
-          ].join('; ');
-
-          const clonedSheet = originalArticle.cloneNode(true);
-          clonedSheet.removeAttribute('id');
-          clonedSheet.classList.remove('shadow-2xl', 'border', 'border-slate-300');
-          clonedSheet.style.cssText = [
-            'width: 210mm',
-            'height: 297mm',
-            'min-height: 297mm',
-            'max-height: 297mm',
-            'padding: 12mm 14mm 10mm 14mm',
-            'box-sizing: border-box',
-            'margin: 0',
-            'transform: none',
-            'box-shadow: none',
-            'border: none',
-            'background: #ffffff',
-            'display: flex',
-            'flex-direction: column',
-            'justify-content: space-between',
-            'overflow: hidden'
-          ].join('; ');
-
-          if (pngLogoUrl) {
-            const clonedImg = clonedSheet.querySelector('img[alt="Logo Resmi Universitas Terbuka"]');
-            if (clonedImg) clonedImg.src = pngLogoUrl;
-          }
-
-          renderHost.appendChild(clonedSheet);
-          document.body.appendChild(renderHost);
-
+        // Konversi logo SVG Data-URI ke PNG Data-URI sementara agar 100% muncul di PDF
+        const logoImg = originalArticle.querySelector('img[alt="Logo Resmi Universitas Terbuka"]');
+        const prevLogoSrc = logoImg ? logoImg.src : null;
+        if (logoImg) {
           try {
-            // Beri jeda 1 frame agar DOM dan gambar benar-benar siap di-render
-            await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 120)));
+            const c = document.createElement('canvas');
+            c.width = 480;
+            c.height = 490;
+            const ctx = c.getContext('2d');
+            ctx.drawImage(logoImg, 0, 0, 480, 490);
+            logoImg.src = c.toDataURL('image/png');
+          } catch (e) {
+            console.warn('Konversi logo dilewati:', e);
+          }
+        }
 
-            await html2pdf()
-              .set({
-                margin: 0,
-                filename,
-                image: { type: 'jpeg', quality: 0.98 },
-                html2canvas: {
-                  scale: 2,
-                  useCORS: true,
-                  allowTaint: true,
-                  backgroundColor: '#ffffff',
-                  logging: false,
-                  scrollX: 0,
-                  scrollY: 0
-                },
-                jsPDF: {
-                  unit: 'mm',
-                  format: 'a4',
-                  orientation: 'portrait'
-                }
-              })
-              .from(clonedSheet)
-              .save();
+        if (typeof html2pdf !== 'undefined') {
+          try {
+            // Lepas sementara scale pratinjau agar ukuran asli A4 (794px x 1122px) ter-capture utuh & tidak blank
+            if (stage) stage.style.transform = 'none';
+            if (wrapper) {
+              wrapper.style.width = '794px';
+              wrapper.style.height = '1122px';
+            }
+            originalArticle.classList.remove('shadow-2xl', 'border', 'border-slate-300');
 
-            showToast(`Berhasil mengunduh "${filename}".`, 'success');
+            await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 150)));
+
+            const worker = html2pdf().set({
+              margin: 0,
+              filename,
+              image: { type: 'jpeg', quality: 0.98 },
+              html2canvas: {
+                scale: 2,
+                useCORS: true,
+                allowTaint: true,
+                backgroundColor: '#ffffff',
+                logging: false,
+                width: 794,
+                height: 1122,
+                windowWidth: 794,
+                windowHeight: 1122,
+                scrollX: 0,
+                scrollY: 0
+              },
+              jsPDF: {
+                unit: 'mm',
+                format: 'a4',
+                orientation: 'portrait'
+              }
+            }).from(originalArticle);
+
+            // Render ke Canvas lalu masukkan tepat 1 halaman penuh A4 (210mm x 297mm)
+            const canvas = await worker.toCanvas().get('canvas');
+            const pdf = await worker.toPdf().get('pdf');
+            const imgData = canvas.toDataURL('image/jpeg', 0.98);
+
+            // Hapus halaman berlebih jika ada, pastikan hanya 1 halaman A4
+            while (pdf.internal.getNumberOfPages() > 1) {
+              pdf.deletePage(pdf.internal.getNumberOfPages());
+            }
+            pdf.setPage(1);
+            pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297);
+            pdf.save(filename);
+
+            showToast(`Berhasil mengunduh "${filename}" (tepat 1 halaman A4).`, 'success');
           } catch (err) {
             console.error('Error html2pdf:', err);
             showToast('Unduh otomatis terkendala, membuka dialog Cetak / Simpan sebagai PDF...', 'error');
             window.print();
           } finally {
-            if (renderHost.parentNode) renderHost.parentNode.removeChild(renderHost);
+            if (logoImg && prevLogoSrc) logoImg.src = prevLogoSrc;
+            originalArticle.className = prevShadow;
+            if (stage) stage.style.transform = prevStageTransform;
+            if (wrapper) {
+              wrapper.style.width = prevWrapperWidth;
+              wrapper.style.height = prevWrapperHeight;
+            }
+            updateA4PreviewScale();
             btn.disabled = false;
             btn.innerHTML = originalBtnHtml;
             lucide.createIcons();
           }
         } else {
+          if (logoImg && prevLogoSrc) logoImg.src = prevLogoSrc;
           btn.disabled = false;
           btn.innerHTML = originalBtnHtml;
           lucide.createIcons();
