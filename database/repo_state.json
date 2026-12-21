@@ -283,6 +283,15 @@
             "size": 181256,
             "course": "Surat_Pernyataan",
             "githubPath": "database/files/file-1797692505911-udyo2_PERNYATAAN_IZIN_ARIL.pdf"
+          },
+          {
+            "id": "file-1797847921178-r0t86",
+            "name": "Surat_Pernyataan_Tuton_Semester-1_2026_2027_ganjil__semester_1.pdf",
+            "type": "file",
+            "ext": "pdf",
+            "size": 934983,
+            "course": "Surat_Pernyataan",
+            "githubPath": "database/files/file-1797847921178-r0t86_Surat_Pernyataan_Tuton_Semester-1_2026_2027_ganjil__semester_1.pdf"
           }
         ]
       }
@@ -318,9 +327,9 @@
     "patternPrefix": "Tuton_Semester-"
   },
   "lastActivity": {
-    "action": "Membuka direktori \"Surat_Pernyataan\"",
+    "action": "Mengunggah 1 berkas (Surat_Pernyataan_Tuton_Semester-1_2026_2027_ganjil__semester_1.pdf) ke \"Surat_Pernyataan\"",
     "device": "Laptop Windows",
-    "updatedAt": 1797847907656
+    "updatedAt": 1797847924961
   },
   "latestNavigation": {
     "currentPathIds": [
@@ -330,5 +339,5 @@
     "activeTab": "database",
     "selectedCertSemester": 1
   },
-  "updatedAt": 1797847907656
+  "updatedAt": 1797847924961
 }
