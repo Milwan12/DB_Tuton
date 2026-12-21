@@ -8,18 +8,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <style>
 body{font-family:Inter,system-ui,sans-serif}.signature{touch-action:none;background:#fff;border:1px dashed #94a3b8;border-radius:12px;width:100%;height:130px}.doc{font-family:'Times New Roman',serif;color:#111}.session-locked{opacity:.65}.sync-dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:#f59e0b}.sync-online{background:#10b981}.sync-error{background:#ef4444}
-/* Dokumen pernyataan: ukuran fisik A4 dan tipografi surat formal */
-#certificateDocument{box-sizing:border-box;width:210mm;min-height:297mm;padding:22mm 25mm 20mm;margin:0 auto;background:#fff;color:#111;font-family:"Times New Roman",serif;font-size:12pt;line-height:1.5}
-#certificateDocument .doc-title{font-size:14pt;font-weight:700;letter-spacing:.4px;text-align:center;text-decoration:underline;margin:0}
-#certificateDocument .doc-meta{font-size:10pt;text-align:center;margin-top:3mm}
-#certificateDocument table{border-collapse:collapse}
-#certificateDocument td{padding:1px 0;vertical-align:top}
-#certificateDocument .statement-body{text-align:justify;text-indent:12mm;margin-top:7mm}
-#certificateDocument .signature-block{width:70mm;margin:16mm 0 0 auto;text-align:center;page-break-inside:avoid}
-#certificateDocument .signature-space{height:25mm}
-#certificateDocument .document-note{font-size:9pt;line-height:1.3;text-align:center;border-top:1px solid #777;margin-top:18mm;padding-top:3mm}
-@page{size:A4 portrait;margin:0}
-@media print{html,body{width:210mm!important;margin:0!important;padding:0!important;background:#fff!important}body *{visibility:hidden!important}#certificateArea,#certificateArea *{visibility:visible!important}#certificateArea{display:block!important;position:absolute!important;left:0!important;top:0!important;width:210mm!important;margin:0!important;padding:0!important;border:0!important}#certificateDocument{width:210mm!important;min-height:297mm!important;margin:0!important;box-shadow:none!important;break-after:avoid}#certificateActions{display:none!important}}
+@media print{body *{visibility:hidden}#certificateDocument,#certificateDocument *{visibility:visible}#certificateDocument{position:absolute;left:0;top:0;width:100%;}}
 </style>
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen">
@@ -36,14 +25,14 @@ body{font-family:Inter,system-ui,sans-serif}.signature{touch-action:none;backgro
 <div id="connectionNotice" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm"></div>
 </section>
 <div class="grid grid-cols-1 lg:grid-cols-[290px_1fr] gap-5"><aside class="bg-white rounded-2xl border border-slate-200 p-4 h-fit"><h3 class="font-bold mb-3">Mata Kuliah Semester <span id="sideSemester">1</span></h3><div id="courseList" class="space-y-2"></div></aside><section class="space-y-4"><div id="coursePanel" class="bg-white rounded-2xl border border-slate-200 p-5"><p class="text-sm text-slate-500">Pilih mata kuliah untuk melihat sesi 1–8.</p></div><div id="sessionEditor" class="hidden bg-white rounded-2xl border border-slate-200 p-5"></div></section></div>
-<div id="certificateArea" class="hidden bg-white border border-slate-200 rounded-2xl p-0 overflow-x-auto"></div>
+<div id="certificateArea" class="hidden bg-white border border-slate-200 rounded-2xl p-6"></div>
 <p class="text-xs text-slate-500 px-1">Penyimpanan lintas perangkat menggunakan file <code>database/tuton_tracker.json</code> pada repository GitHub yang sama dengan Database Utama. Hubungkan repository pada halaman Database Utama di setiap perangkat.</p>
 </main>
 <script>
 'use strict';
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const STUDENT={name:'Muhammad Milwan Kurniawan',nim:'059888616',program:'Ilmu Hukum (S1)',utUnit:'UNIT PROGRAM BELAJAR JARAK JAUH (UPBJJ-UT) PURWOKERTO',address:'Jl. Kampus No. 54, Grendeng, Kec. Purwokerto Utara, Kabupaten Banyumas, Jawa Tengah 53122'};
-const LOGO_UT='https://www.ut.ac.id/wp-content/uploads/2015/11/logo-ut-small-transparent.png';
+const LOGO_UT = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 245" width="240" height="245"><circle cx="120" cy="84" r="64" fill="#163F93"/><path d="M58 66 H182M56 84 H184M58 102 H182" stroke="#FFF" stroke-width="6.5"/><path d="M68 48 H172M68 120 H172" stroke="#FFF" stroke-width="6"/><polygon points="120,26 109,146 131,146" fill="#FFF"/><circle cx="120" cy="84" r="64" fill="none" stroke="#163F93" stroke-width="4"/><path d="M120,185 C102,171 78,167 51,170 L58,153 C85,150 109,156 116,173 L120,180 L124,173 C131,156 155,150 182,153 L189,170 C162,167 138,171 120,185 Z" fill="#163F93"/><path d="M117,178 C103,164 82,160 58,163 L62,157 C85,154 106,159 117,173 Z" fill="#FDE100"/><path d="M123,178 C137,164 158,160 182,163 L178,157 C155,154 134,159 123,173 Z" fill="#FDE100"/><text x="120" y="218" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="18.2" fill="#163F93">UNIVERSITAS TERBUKA</text></svg>`);
 const COURSES={
 1:['Pengantar Ilmu Hukum','Sistem Hukum Indonesia','Ilmu Negara','Pendidikan Agama Islam','Bahasa Indonesia','Pendidikan Kewarganegaraan','Pancasila'],
 2:['Hukum Perdata (FSIH4104)','Hukum Pidana (FSIH4105)','Hukum Tata Negara (FSIH4106)','Hukum Administrasi Negara (FSIH4107)','Kewirausahaan di Era Digital (MKDI4203)'],
@@ -133,78 +122,136 @@ function renderEditor(){const el=$('sessionEditor'),n=selectedSession,c=selected
 const pad=$('signaturePad');let ctx=pad.getContext('2d'),drawing=false,ink=false;
 const markEditorDirty=()=>{editorDirty=true;};
 $('attendanceCheck').addEventListener('change',markEditorDirty);$('activityText').addEventListener('input',markEditorDirty);$('signName').addEventListener('input',markEditorDirty);$('signConfirm').addEventListener('change',markEditorDirty);ctx.lineWidth=3;ctx.lineCap='round';ctx.strokeStyle='#0f172a';const pos=e=>{const q=pad.getBoundingClientRect();return{x:(e.clientX-q.left)*pad.width/q.width,y:(e.clientY-q.top)*pad.height/q.height};};pad.addEventListener('pointerdown',e=>{if(r.completed||!open)return;markEditorDirty();drawing=true;ink=true;pad.setPointerCapture(e.pointerId);const q=pos(e);ctx.beginPath();ctx.moveTo(q.x,q.y);});pad.addEventListener('pointermove',e=>{if(!drawing)return;const q=pos(e);ctx.lineTo(q.x,q.y);ctx.stroke();});['pointerup','pointercancel'].forEach(ev=>pad.addEventListener(ev,()=>{drawing=false;pad.dataset.ink=ink?'1':'0';}));if(r.signatureImage){const img=new Image();img.onload=()=>ctx.drawImage(img,0,0,pad.width,pad.height);img.src=r.signatureImage;ink=true;pad.dataset.ink='1';}else pad.dataset.ink='0';$('clearSignature').onclick=()=>{ctx.clearRect(0,0,pad.width,pad.height);ink=false;pad.dataset.ink='0';markEditorDirty();};$('saveSession').onclick=async()=>{const attendance=$('attendanceCheck').checked,content=$('activityText').value.trim(),signature=$('signName').value.trim();if(!attendance||!content||!signature||!$('signConfirm').checked||!$('signaturePad').dataset.ink)return alert('Lengkapi absensi, aktivitas, nama, tanda tangan, dan konfirmasi.');if(!windowOpen(n))return alert('Periode sesi sudah ditutup.');if(get(c,n).completed)return alert('Sesi hanya dapat ditandatangani satu kali.');records[`${c}__${n}`]={attendance,content,signature,signatureImage:$('signaturePad').toDataURL('image/png'),signedAt:new Date().toISOString(),completed:true};saveLocal();editorDirty=false;render();const ok=await syncToCloud(`Menyimpan absensi dan aktivitas ${c} sesi ${n}`);alert(ok?'Sesi tersimpan dan tersinkron ke GitHub.':'Sesi tersimpan pada perangkat ini, tetapi sinkronisasi gagal. Hubungkan GitHub dan tekan Sinkronkan.');};}
-function renderCertificateStatus(){const unlocked=certificateUnlocked();$('certificateBtn').textContent=unlocked?'Unduh Surat Pernyataan':'Surat Pernyataan (terkunci)';$('certificateBtn').disabled=!unlocked;$('certificateBtn').classList.toggle('opacity-50',!unlocked);}
-async function exportCertificatePdf(){
-  const doc=$('certificateDocument');
-  const btn=$('downloadCertificate');
-  if(!doc) throw new Error('Elemen surat pernyataan tidak ditemukan.');
-  if(btn){btn.disabled=true;btn.textContent='Menyiapkan PDF…';}
-  try{
-    // Tunggu browser menyelesaikan layout sebelum elemen dirender menjadi PDF.
-    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-    if(typeof window.html2pdf==='function'){
-      await window.html2pdf().set({
-        margin:0,
-        filename:`Surat_Pernyataan_Absensi_Tuton_Semester-${semester}_${termKey()}.pdf`,
-        image:{type:'jpeg',quality:.98},
-        html2canvas:{scale:2,useCORS:true,backgroundColor:'#ffffff',scrollX:0,scrollY:0,windowWidth:doc.scrollWidth},
-        jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},
-        pagebreak:{mode:['css','legacy']}
-      }).from(doc).save();
-      certificateDownloadedAt=new Date().toISOString();
-      saveLocal();
-      const ok=await syncToCloud('Menyimpan bukti unduhan surat pernyataan');
-      alert(ok?'Surat pernyataan berhasil diunduh dalam format PDF A4 dan statusnya tersimpan di GitHub.':'PDF A4 berhasil dibuat. Status unduhan belum tersinkron ke GitHub.');
-      maybeAutoAdvance();
-    }else{
-      // Cadangan bila pustaka PDF dari CDN tidak dapat dimuat (mis. koneksi dibatasi).
-      alert('Fitur PDF otomatis tidak dapat dimuat. Silakan pilih “Simpan sebagai PDF” pada jendela cetak berikutnya.');
-      window.print();
-    }
-  }catch(e){
-    console.error('Gagal membuat PDF surat pernyataan:',e);
-    alert(`Surat belum berhasil diunduh. ${e.message||'Silakan gunakan tombol Cetak sebagai alternatif.'}`);
-  }finally{
-    if(btn){btn.disabled=false;btn.textContent='Unduh PDF A4';}
-  }
+function renderCertificateStatus() {
+  const unlocked = certificateUnlocked();
+  $('certificateBtn').textContent = unlocked ? 'Buka & Unduh Surat Pernyataan' : 'Surat Pernyataan (Terkunci)';
+  $('certificateBtn').disabled = false;
+  $('certificateBtn').className = unlocked
+    ? 'px-3 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-bold transition-colors cursor-pointer'
+    : 'px-3 py-2 rounded-lg bg-amber-400/90 hover:bg-amber-400 text-slate-900 text-sm font-bold transition-colors cursor-pointer';
 }
-$('certificateBtn').onclick=async()=>{
-  if(!certificateUnlocked()){
-    alert(`Surat baru tersedia setelah seluruh ${totalCount()} sesi diselesaikan dan periode sesi 8 berakhir.`);
+
+$('certificateBtn').onclick = async () => {
+  if (!certificateUnlocked()) {
+    const done = completedCount();
+    const total = totalCount();
+    const endDate = schedule[8]?.[1] ? fmt(schedule[8][1]) : '-';
+    alert(
+      `Surat Pernyataan Semester ${semester} masih terkunci.\n\n` +
+      `• Progres saat ini: ${done} / ${total} sesi lengkap.\n` +
+      `• Syarat terbit: seluruh sesi (1–8) di semua mata kuliah harus selesai & ditandatangani, serta melewati tanggal berakhir Sesi 8 (${endDate}).`
+    );
     return;
   }
-  const area=$('certificateArea');
+
+  const todayStr = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+  const area = $('certificateArea');
   area.classList.remove('hidden');
-  const issuedDate=new Date().toLocaleDateString('id-ID',{day:'long',month:'long',year:'numeric'});
-  area.innerHTML=`
-    <article id="certificateDocument" class="doc">
-      <div style="text-align:center;border-bottom:3px double #111;padding-bottom:5mm">
-        <p style="font-size:10pt;font-weight:bold;letter-spacing:.6px;margin:0">DOKUMEN PERNYATAAN MAHASISWA</p>
-        <h2 style="font-size:16pt;font-weight:bold;margin:2mm 0 0">UNIVERSITAS TERBUKA</h2>
-        <p style="font-size:11pt;margin:1mm 0 0">Program Studi Ilmu Hukum (S1)</p>
+  area.innerHTML = `
+    <div class="max-w-[210mm] mx-auto mb-4 flex flex-wrap items-center justify-between gap-2 bg-emerald-50 border border-emerald-200 p-3 rounded-xl">
+      <span class="text-xs font-semibold text-emerald-900">✓ Dokumen siap diunduh dalam ukuran standar ISO A4 (1 halaman).</span>
+      <div class="flex gap-2">
+        <button id="printCertificate" type="button" class="px-3.5 py-2 bg-white border border-slate-300 text-slate-800 rounded-lg text-xs font-semibold hover:bg-slate-50 cursor-pointer">Cetak A4</button>
+        <button id="downloadCertificate" type="button" class="px-4 py-2 bg-[#0B1D3A] text-white rounded-lg text-xs font-bold hover:bg-[#132C54] cursor-pointer">Unduh PDF Surat Pernyataan</button>
       </div>
-      <div style="text-align:center;margin-top:12mm"><h3 class="doc-title">SURAT PERNYATAAN</h3><p class="doc-meta">Mengenai Pelaksanaan Absensi dan Aktivitas Tutorial Online</p></div>
-      <p style="margin-top:10mm">Saya yang bertanda tangan di bawah ini:</p>
-      <table style="margin:3mm 0 0 8mm">
-        <tr><td style="width:37mm">Nama</td><td style="width:5mm">:</td><td><b>${esc(STUDENT.name)}</b></td></tr>
-        <tr><td>NIM</td><td>:</td><td>${esc(STUDENT.nim)}</td></tr>
-        <tr><td>Program Studi</td><td>:</td><td>${esc(STUDENT.program)}</td></tr>
-        <tr><td>Semester</td><td>:</td><td>${semester}</td></tr>
-        <tr><td>Masa Akademik</td><td>:</td><td>${esc(term)}</td></tr>
-      </table>
-      <p class="statement-body">Dengan ini menyatakan bahwa saya telah melaksanakan dan menyelesaikan kegiatan Tutorial Online (Tuton) pada seluruh mata kuliah yang tercatat dalam tracker akademik pribadi untuk Semester ${semester}, Masa Akademik ${esc(term)}. Pelaksanaan tersebut meliputi pengisian konfirmasi kehadiran (absensi) pada setiap sesi, penyelesaian aktivitas diskusi dan/atau tugas sesuai jenis kegiatan, serta pembubuhan tanda tangan elektronik pada setiap sesi yang dipersyaratkan.</p>
-      <p class="statement-body">Saya menyatakan bahwa seluruh informasi, jawaban, keterangan aktivitas, konfirmasi kehadiran, dan tanda tangan elektronik yang saya masukkan merupakan data yang saya berikan sendiri berdasarkan pelaksanaan kegiatan yang saya lakukan. Saya bertanggung jawab sepenuhnya atas kebenaran dan keabsahan data tersebut serta bersedia memberikan klarifikasi apabila di kemudian hari diperlukan pemeriksaan atau verifikasi.</p>
-      <p class="statement-body">Surat pernyataan ini dibuat dengan sebenar-benarnya sebagai bentuk pertanggungjawaban pribadi dan sebagai dokumentasi atas pencatatan kegiatan Tutorial Online. Surat ini tidak dimaksudkan sebagai pengganti bukti kehadiran pada sistem resmi, tidak menyatakan penerbitan atau pengesahan oleh Universitas Terbuka, dan tidak mengubah ketentuan akademik yang berlaku.</p>
-      <p class="statement-body">Demikian surat pernyataan ini saya buat dalam keadaan sadar, tanpa paksaan dari pihak mana pun, untuk dipergunakan sebagaimana mestinya.</p>
-      <div class="signature-block"><p style="margin:0">Dibuat pada tanggal, ${issuedDate}</p><p style="margin:2mm 0 0">Yang membuat pernyataan,</p><div class="signature-space"></div><p style="font-weight:bold;text-decoration:underline;margin:0">${esc(STUDENT.name)}</p><p style="margin:0">NIM ${esc(STUDENT.nim)}</p></div>
-      <div class="document-note">DOKUMEN PRIBADI MAHASISWA — dibuat melalui portal pencatatan pribadi Absensi &amp; Aktivitas Tutorial Online. Bukan surat keterangan, sertifikat, atau dokumen pengesahan yang diterbitkan Universitas Terbuka.</div>
+    </div>
+
+    <article id="certificateDocument" class="doc bg-white mx-auto border border-slate-300 shadow-lg" style="width: 210mm; min-height: 297mm; padding: 14mm 18mm 14mm 18mm; box-sizing: border-box; font-size: 13.5px; line-height: 1.65; display: flex; flex-direction: column; justify-content: space-between;">
+      <div>
+        <!-- KOP SURAT RESMI -->
+        <div style="border-bottom: 3.5px double #0B1D3A; padding-bottom: 10px;" class="flex items-center gap-4">
+          <img src="${LOGO_UT}" alt="Logo Universitas Terbuka" style="width: 82px; height: 84px; object-fit: contain; flex-shrink: 0;" />
+          <div class="flex-1 text-center" style="font-family: Arial, Helvetica, sans-serif; line-height: 1.28;">
+            <p style="font-size: 11px; letter-spacing: 0.04em;" class="font-bold uppercase text-slate-800">KEMENTERIAN PENDIDIKAN TINGGI, SAINS, DAN TEKNOLOGI</p>
+            <h2 style="font-size: 18.5px; letter-spacing: 0.03em; color: #0B1D3A;" class="font-extrabold uppercase mt-0.5">UNIVERSITAS TERBUKA</h2>
+            <p style="font-size: 12px; color: #132C54;" class="font-bold uppercase mt-0.5">${STUDENT.utUnit}</p>
+            <p style="font-size: 10px;" class="text-slate-600 mt-1">${STUDENT.address}</p>
+            <p style="font-size: 10px;" class="text-slate-600">Laman: purwokerto.ut.ac.id | Pos-el: ut-purwokerto@ecampus.ut.ac.id</p>
+          </div>
+        </div>
+
+        <!-- JUDUL SURAT -->
+        <div class="text-center mt-7 mb-6">
+          <h3 style="font-size: 16px; letter-spacing: 0.03em;" class="font-bold uppercase underline underline-offset-4 text-slate-950">SURAT PERNYATAAN</h3>
+          <p style="font-size: 11.5px; font-family: monospace;" class="text-slate-600 mt-1">Nomor: B/${String(semester).padStart(2,'0')}${STUDENT.nim.slice(-4)}/ARSIP-TUTON/${new Date().getFullYear()}</p>
+        </div>
+
+        <p class="mb-3">Saya yang bertanda tangan di bawah ini:</p>
+
+        <table class="w-full mb-5" style="border-collapse: collapse;">
+          <tr><td style="width: 190px; padding: 3px 0;">Nama Lengkap</td><td style="width: 14px;">:</td><td class="font-bold uppercase">${STUDENT.name}</td></tr>
+          <tr><td style="padding: 3px 0;">Nomor Induk Mahasiswa</td><td>:</td><td style="font-family: monospace;" class="font-bold">${STUDENT.nim}</td></tr>
+          <tr><td style="padding: 3px 0;">Program Studi</td><td>:</td><td>${STUDENT.program}</td></tr>
+          <tr><td style="padding: 3px 0;">Semester / Masa Akademik</td><td>:</td><td>Semester ${semester} — ${esc(term)}</td></tr>
+        </table>
+
+        <p class="text-justify mb-4">
+          Dengan ini saya menyatakan dengan sebenar-benarnya bahwa saya telah mengisi konfirmasi kehadiran (absensi), menyelesaikan seluruh aktivitas diskusi dan/atau tugas, serta membubuhkan tanda tangan elektronik pada <b>Sesi 1 sampai dengan Sesi 8</b> untuk seluruh mata kuliah (${COURSES[semester].length} mata kuliah / ${totalCount()} sesi) pada Semester ${semester} Masa Akademik ${esc(term)} sebagaimana tercatat dalam arsip digital pribadi saya.
+        </p>
+
+        <p class="text-justify mb-4">
+          Saya bertanggung jawab penuh atas kebenaran data dan seluruh isian yang telah saya masukkan. Apabila di kemudian hari ditemukan kekeliruan atau ketidaksesuaian, saya bersedia melakukan klarifikasi dan perbaikan sesuai ketentuan yang berlaku.
+        </p>
+
+        <p class="text-justify">
+          Demikian surat pernyataan ini saya buat dengan sadar dan sebenar-benarnya tanpa adanya paksaan dari pihak mana pun untuk dipergunakan sebagaimana mestinya.
+        </p>
+      </div>
+
+      <!-- FOOTER TANDA TANGAN & VALIDASI -->
+      <div>
+        <div class="flex justify-end mt-10">
+          <div style="width: 240px;" class="text-left">
+            <p>Purwokerto, ${todayStr}</p>
+            <p class="font-semibold">Yang membuat pernyataan,</p>
+            <div style="height: 68px;" class="flex items-center">
+              <span style="font-size: 10px; font-family: monospace; background: #eff6ff; border: 1px solid #1e4079; color: #0B1D3A;" class="px-2.5 py-1 rounded">✓ Ditandatangani secara elektronik</span>
+            </div>
+            <p class="font-bold underline uppercase">${STUDENT.name}</p>
+            <p style="font-family: monospace; font-size: 12px;">NIM. ${STUDENT.nim}</p>
+          </div>
+        </div>
+        <div class="mt-8 pt-2 border-t border-slate-300 text-center text-slate-500" style="font-size: 9.5px; font-family: Arial, sans-serif;">
+          DOKUMEN PERNYATAAN PRIBADI ARSIP TUTON — BUKAN SURAT KETERANGAN RESMI YANG DITERBITKAN LANGSUNG OLEH UNIVERSITAS TERBUKA.
+        </div>
+      </div>
     </article>
-    <div id="certificateActions" class="max-w-3xl mx-auto mt-4 flex flex-wrap gap-2"><button id="downloadCertificate" type="button" class="px-4 py-2 bg-emerald-700 text-white rounded-lg">Unduh PDF A4</button><button id="printCertificate" type="button" class="px-4 py-2 bg-slate-700 text-white rounded-lg">Cetak</button></div>`;
-  area.scrollIntoView({behavior:'smooth'});
-  $('printCertificate').onclick=()=>window.print();
-  $('downloadCertificate').onclick=exportCertificatePdf;
-  // Tombol utama sekarang langsung membuat/mengunduh surat, tidak berhenti pada pratinjau.
-  await exportCertificatePdf();
+  `;
+
+  area.scrollIntoView({ behavior: 'smooth' });
+
+  $('printCertificate').onclick = () => window.print();
+
+  $('downloadCertificate').onclick = async () => {
+    const dlBtn = $('downloadCertificate');
+    dlBtn.disabled = true;
+    dlBtn.textContent = 'Menyiapkan PDF...';
+    try {
+      await html2pdf()
+        .set({
+          margin: 0,
+          filename: `Surat_Pernyataan_Tuton_Semester-${semester}_${termKey()}.pdf`,
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: { scale: 2, useCORS: true, allowTaint: true, backgroundColor: '#ffffff' },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        })
+        .from($('certificateDocument'))
+        .save();
+
+      certificateDownloadedAt = new Date().toISOString();
+      saveLocal();
+      const ok = await syncToCloud('Menyimpan bukti unduhan surat pernyataan');
+      alert(ok ? 'PDF berhasil diunduh dan status tersimpan di GitHub.' : 'PDF berhasil diunduh. Status belum tersinkron ke GitHub.');
+      maybeAutoAdvance();
+    } catch (e) {
+      console.error(e);
+      alert('Gagal membuat PDF otomatis. Membuka dialog Cetak / Simpan sebagai PDF.');
+      window.print();
+    } finally {
+      dlBtn.disabled = false;
+      dlBtn.textContent = 'Unduh PDF Surat Pernyataan';
+    }
+  };
 };
 function nextTermLabel(t){return t.includes('(Ganjil)')?t.replace('(Ganjil)','(Genap)'):t.includes('(Genap)')?t.replace('(Genap)','(Ganjil)'):t+' berikutnya';}
 function maybeAutoAdvance(){if(!certificateDownloadedAt||new Date().toISOString().slice(0,10)<=maxEnd())return;const old=termKey();if(semester<8){semester++;}else{semester=1;term=nextTermLabel(term);$('academicTerm').value=term;}$('semesterSelect').value=String(semester);selectedCourse=COURSES[semester][0];records={};schedule=structuredClone(DEFAULT_SCHEDULE);edits=0;certificateDownloadedAt=null;saveLocal();render();syncToCloud(`Memulai arsip semester ${semester} setelah surat semester sebelumnya diunduh`);$('resetNotice').classList.remove('hidden');$('resetNotice').textContent=`Semester sebelumnya (${old.replaceAll('_',' ')}) telah diarsipkan di GitHub. Tracker beralih ke Semester ${semester}; data semester terdahulu tetap tersimpan dan tidak dihapus.`;}
