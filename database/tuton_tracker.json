@@ -495,8 +495,8 @@
           "completed": true
         }
       },
-      "certificateDownloadedAt": "2026-12-21T02:19:44.217Z",
-      "updatedAt": 1797847801460,
+      "certificateDownloadedAt": "2026-12-21T10:10:20.770Z",
+      "updatedAt": 1797847822728,
       "semester": 1,
       "term": "2026/2027 (Ganjil)",
       "calendarEditCountV3": 3
@@ -547,7 +547,7 @@
       "edits": 0,
       "records": {},
       "certificateDownloadedAt": "2026-12-21T04:12:54.126Z",
-      "updatedAt": 1797847808496,
+      "updatedAt": 1797847811839,
       "semester": 2,
       "term": "2026/2027 (Ganjil)",
       "calendarEditCountV3": 0
@@ -757,5 +757,5 @@
       "term": "2026/2027 (Ganjil)"
     }
   },
-  "updatedAt": 1797847808496
+  "updatedAt": 1797847822728
 }
